@@ -64,19 +64,20 @@ const ROLE_CARDS: {
 
 export function LoginScreen() {
   const { loginAsRole, integrations } = useHospital();
-  const [selectedRole, setSelectedRole] = useState<UserRole>('doctor');
-  const [email, setEmail] = useState('arjun.mehta@medpulse.health');
-  const [password, setPassword] = useState('••••••••••');
+  const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const handleSelectRole = (role: UserRole) => {
     setSelectedRole(role);
     const emailMap: Record<UserRole, string> = {
       patient: 'john.doe@example.com',
-      doctor: 'arjun.mehta@medpulse.health',
-      nurse: 'priya.nair@medpulse.health',
-      admin: 'vikram.rao@medpulse.health',
+      doctor: 'arjun.mehta@curelq.health',
+      nurse: 'priya.nair@curelq.health',
+      admin: 'vikram.rao@curelq.health',
     };
     setEmail(emailMap[role]);
+    setPassword('••••••••••');
   };
 
   return (
@@ -120,7 +121,7 @@ export function LoginScreen() {
             <div className="clinical-card p-3.5">
               <div className="flex items-center gap-2 text-sky-600">
                 <PhoneCall className="h-4 w-4" />
-                <span className="text-xs font-semibold uppercase tracking-wide">7 Languages</span>
+                <span className="text-xs font-semibold uppercase tracking-wide">14 Languages</span>
               </div>
               <p className="mt-1 text-sm font-medium text-slate-800">Sarvam AI Voice</p>
             </div>
@@ -137,7 +138,19 @@ export function LoginScreen() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              loginAsRole(selectedRole);
+              if (selectedRole) {
+                loginAsRole(selectedRole);
+                return;
+              }
+              const lower = email.toLowerCase();
+              const inferredRole: UserRole = lower.includes('admin') || lower.includes('vikram')
+                ? 'admin'
+                : lower.includes('nurse') || lower.includes('priya')
+                ? 'nurse'
+                : lower.includes('doc') || lower.includes('arjun') || lower.includes('dr.')
+                ? 'doctor'
+                : 'patient';
+              loginAsRole(inferredRole);
             }}
             className="mt-8 clinical-card p-5 max-w-md"
           >
@@ -148,6 +161,7 @@ export function LoginScreen() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@curelq.health"
                   className="clinical-input"
                   required
                 />
@@ -158,17 +172,20 @@ export function LoginScreen() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password"
                   className="clinical-input"
                   required
                 />
               </div>
             </div>
             <button type="submit" className="btn-primary mt-4 w-full py-2.5">
-              Sign in to {selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)} Portal
+              {selectedRole
+                ? `Sign in to ${selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)} Portal`
+                : 'Sign In to CurelQ'}
               <ArrowRight className="h-4 w-4" />
             </button>
             <p className="mt-2.5 text-center text-[11px] text-slate-400">
-              Demo credentials pre-filled — or click any role card for instant 1-click access.
+              Select any portal card on the right for instant 1-click access.
             </p>
           </form>
         </div>
