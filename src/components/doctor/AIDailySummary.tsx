@@ -24,7 +24,7 @@ export function AIDailySummary() {
     )
   ).slice(0, 6);
 
-  const reportText = `MEDPULSE HOSPITAL — AI SHIFT SUMMARY REPORT (${today})
+  const reportText = `CURELQ HOSPITAL — AI SHIFT SUMMARY REPORT (${today})
 Prepared for: Dr. Arjun Mehta (ENT & Respiratory) & Incoming Shift Team
 ---------------------------------------------------------------------
 1. PATIENT VOLUME

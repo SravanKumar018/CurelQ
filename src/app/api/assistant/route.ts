@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
       suggestBooking = true;
       suggestedDepartment = 'ENT & Head-Neck';
     } else {
-      reply = `Hi ${patient}! I'm your MedPulse Care Assistant. While your doctor is unavailable, I can offer safe precautionary guidance, walk you through your active conditions (${conditions}), remind you about your medication schedule, or help you book an appointment.\n\nPlease note: I do not replace a doctor's diagnosis. What symptoms or questions can I help with?`;
+      reply = `Hi ${patient}! I'm your CurelQ Care Assistant. While your doctor is unavailable, I can offer safe precautionary guidance, walk you through your active conditions (${conditions}), remind you about your medication schedule, or help you book an appointment.\n\nPlease note: I do not replace a doctor's diagnosis. What symptoms or questions can I help with?`;
       suggestBooking = false;
     }
 

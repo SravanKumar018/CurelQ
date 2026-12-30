@@ -1,4 +1,4 @@
-# MedPulse CRM — Medical CRM & Hospital Management System
+# CurelQ — Medical CRM & Hospital Management System
 
 A production-ready Next.js 15 + TypeScript + Tailwind CSS healthcare SaaS application featuring **4 role-based portals** (**Patient**, **Doctor**, **Nurse**, **Admin**) and integrated **multilingual AI Voice Calling** (**Sarvam AI + Twilio**).
 

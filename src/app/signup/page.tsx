@@ -84,7 +84,7 @@ export default function SignupPage() {
             <HeartPulse className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold text-slate-900">MedPulse CRM</p>
+            <p className="text-sm font-bold text-slate-900">CurelQ</p>
             <p className="text-[11px] text-teal-600">Supabase Auth Registration</p>
           </div>
         </div>
@@ -108,7 +108,7 @@ export default function SignupPage() {
           <>
             <h1 className="mt-5 text-xl font-bold text-slate-900">Create your account</h1>
             <p className="mt-1 text-sm text-slate-500">
-              Register for the MedPulse Patient Portal. New accounts receive the{' '}
+              Register for the CurelQ Patient Portal. New accounts receive the{' '}
               <strong className="text-slate-700">patient</strong> role by default.
             </p>
 

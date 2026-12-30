@@ -71,7 +71,7 @@ export function AppShell({
               <HeartPulse className="h-5 w-5" />
             </div>
             <div className="leading-tight">
-              <p className="text-sm font-bold text-slate-900">MedPulse CRM</p>
+              <p className="text-sm font-bold text-slate-900">CurelQ</p>
               <p className="text-[11px] font-medium text-teal-600">{portalLabel}</p>
             </div>
           </div>
@@ -189,7 +189,7 @@ export function AppShell({
                 {navItems.find((n) => n.id === activeTab)?.label || portalLabel}
               </p>
               <p className="text-[11px] text-slate-500">
-                MedPulse Multi-Specialty Hospital • Live Sync Enabled
+                CurelQ Multi-Specialty Hospital • Live Sync Enabled
               </p>
             </div>
           </div>

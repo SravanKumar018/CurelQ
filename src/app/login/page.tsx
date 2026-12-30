@@ -126,7 +126,7 @@ function LoginFormContent() {
               <HeartPulse className="h-7 w-7" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">MedPulse CRM</h1>
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900">CurelQ</h1>
               <p className="text-sm text-slate-500">Hospital Management & Multilingual AI Voice</p>
             </div>
           </div>

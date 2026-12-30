@@ -25,7 +25,7 @@ export default async function AuthErrorPage({
         </div>
         <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700">
           <HeartPulse className="h-3.5 w-3.5" />
-          MedPulse Auth
+          CurelQ Auth
         </div>
         <h1 className="mt-2 text-xl font-bold text-slate-900">Authentication Error</h1>
         <p className="mt-2 text-sm text-slate-600">{message}</p>

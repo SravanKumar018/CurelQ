@@ -24,7 +24,7 @@ export function PatientAIAssistant({
     {
       id: 'AST-0',
       role: 'assistant',
-      content: `Hello ${patient.name}! I'm your MedPulse AI Care Assistant. When your doctor is unavailable, I can share safe precautionary guidance based on your active condition (${
+      content: `Hello ${patient.name}! I'm your CurelQ AI Care Assistant. When your doctor is unavailable, I can share safe precautionary guidance based on your active condition (${
         patient.conditions.find((c) => c.status === 'Active')?.name || 'your profile'
       }), explain medication timing, or help you book an appointment in one click.`,
       timestamp: 'Now',
@@ -105,7 +105,7 @@ export function PatientAIAssistant({
           </div>
           <div>
             <p className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
-              MedPulse AI Care Assistant
+              CurelQ AI Care Assistant
               <Sparkles className="h-3.5 w-3.5 text-teal-600" />
             </p>
             <p className="text-[11px] text-slate-500">

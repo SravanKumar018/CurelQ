@@ -154,7 +154,7 @@ export async function GET() {
       !process.env.TWILIO_ACCOUNT_SID.startsWith('ACxxx')
   );
   return NextResponse.json({
-    service: 'MedPulse Sarvam AI + Twilio Voice Router',
+    service: 'CurelQ Sarvam AI + Twilio Voice Router',
     sarvamConfigured,
     twilioConfigured,
     mode: sarvamConfigured && twilioConfigured ? 'Live Cloud' : 'Local Demo Fallback',

@@ -91,7 +91,7 @@ export function buildIncomingTwiml(language: VoiceLanguage = 'en-IN'): {
   <Gather input="speech dtmf" numDigits="1" timeout="5" action="/api/webhooks/twilio" method="POST">
     <Say language="en-IN">Press 1 to confirm an upcoming appointment, 2 to reschedule, or 3 to speak with our duty nurse.</Say>
   </Gather>
-  <Say language="en-IN">Thank you for calling MedPulse Hospital. We will send you an SMS confirmation shortly.</Say>
+  <Say language="en-IN">Thank you for calling CurelQ Hospital. We will send you an SMS confirmation shortly.</Say>
 </Response>`;
 
   return { twiml, agentName: prompt.agentName };
