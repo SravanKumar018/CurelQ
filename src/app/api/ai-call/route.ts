@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { buildSarvamTwilioPayload } from '@/lib/sarvam';
 import { getTwilioConfig, initiateTwilioOutboundCall } from '@/lib/twilio';
 import { createClient } from '@/lib/supabase/server';
+import { isStrictAuthEnabled } from '@/lib/supabase/auth-helpers';
 import type { AICallLog, VoiceLanguage } from '@/types';
 
 interface CallRequestBody {
@@ -18,14 +19,16 @@ interface CallRequestBody {
 
 export async function POST(req: NextRequest) {
   try {
-    const supabase = await createClient();
-    if (supabase) {
-      const { data, error } = await supabase.auth.getClaims();
-      if (error || !data?.claims?.sub) {
-        return NextResponse.json(
-          { error: 'Unauthorized — please sign in via Supabase Auth.' },
-          { status: 401 }
-        );
+    if (isStrictAuthEnabled()) {
+      const supabase = await createClient();
+      if (supabase) {
+        const { data, error } = await supabase.auth.getClaims();
+        if (error || !data?.claims?.sub) {
+          return NextResponse.json(
+            { error: 'Unauthorized — please sign in via Supabase Auth.' },
+            { status: 401 }
+          );
+        }
       }
     }
 

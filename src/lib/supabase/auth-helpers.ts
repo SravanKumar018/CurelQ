@@ -9,6 +9,16 @@ export const ROLE_HOME_PATHS: Record<UserRole, string> = {
 
 export const VALID_ROLES: UserRole[] = ['patient', 'doctor', 'nurse', 'admin'];
 
+/**
+ * When `NEXT_PUBLIC_STRICT_AUTH=true`, all portal routes (/patient, /doctor, /nurse, /admin)
+ * and internal API routes enforce Supabase Auth + `app_metadata.role` RBAC.
+ * When unset/false (default demo & hackathon mode), all 4 portals are directly accessible
+ * with live Supabase database sync and a 1-click top-bar Role Switcher.
+ */
+export function isStrictAuthEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_STRICT_AUTH === 'true';
+}
+
 export function isValidRole(value: unknown): value is UserRole {
   return typeof value === 'string' && VALID_ROLES.includes(value as UserRole);
 }

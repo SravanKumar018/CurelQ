@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Activity,
   ArrowRight,
+  BedDouble,
   Eye,
   EyeOff,
   HeartPulse,
@@ -14,13 +15,24 @@ import {
   Mail,
   PhoneCall,
   ShieldCheck,
+  Stethoscope,
+  User,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import {
   getRoleFromClaims,
   getSafeNextPath,
+  isStrictAuthEnabled,
   ROLE_HOME_PATHS,
 } from '@/lib/supabase/auth-helpers';
+import type { UserRole } from '@/types';
+
+const QUICK_PORTALS: { role: UserRole; label: string; href: string; icon: typeof User }[] = [
+  { role: 'patient', label: 'Patient', href: '/patient', icon: User },
+  { role: 'doctor', label: 'Doctor', href: '/doctor', icon: Stethoscope },
+  { role: 'nurse', label: 'Nurse', href: '/nurse', icon: BedDouble },
+  { role: 'admin', label: 'Admin', href: '/admin', icon: ShieldCheck },
+];
 
 function LoginFormContent() {
   const router = useRouter();
@@ -250,10 +262,33 @@ function LoginFormContent() {
                 Create patient account
               </Link>
             </p>
-            <p className="mt-2 text-center text-[11px] text-slate-400">
-              New accounts default to the <span className="font-medium">patient</span> role. Staff
-              roles (doctor, nurse, admin) are assigned by administrators via Supabase{' '}
-              <code className="font-mono">app_metadata</code>.
+
+            {!isStrictAuthEnabled() && (
+              <div className="mt-5 rounded-xl border border-teal-200 bg-teal-50/60 p-3.5">
+                <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-wide text-teal-800">
+                  Direct Portal Access (Demo Mode)
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {QUICK_PORTALS.map((portal) => {
+                    const Icon = portal.icon;
+                    return (
+                      <Link
+                        key={portal.role}
+                        href={portal.href}
+                        className="flex items-center justify-center gap-1.5 rounded-lg border border-teal-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-teal-400 hover:bg-teal-50 hover:text-teal-700"
+                      >
+                        <Icon className="h-3.5 w-3.5 text-teal-600" />
+                        {portal.label} Portal
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <p className="mt-3 text-center text-[11px] text-slate-400">
+              Set <code className="font-mono">NEXT_PUBLIC_STRICT_AUTH=true</code> in env to enforce
+              strict <code className="font-mono">app_metadata</code> role gating.
             </p>
           </div>
         </div>

@@ -85,12 +85,13 @@ TWILIO_PHONE_NUMBER=+15005550006
 
 ## Supabase Auth & Protected Routes
 
-This app uses `@supabase/ssr` with cookie-synced sessions, verified JWT claims (`supabase.auth.getClaims()`), and server-side route protection across:
+This app uses `@supabase/ssr` with cookie-synced sessions, verified JWT claims (`supabase.auth.getClaims()`), and optional strict role enforcement across:
 - **Public routes:** `/login`, `/signup`, `/auth/confirm`, `/auth/callback`, `/auth/error`, `/unauthorized`, `/api/health`, `/api/webhooks/twilio`, `/api/twilio/incoming`
-- **Protected portal routes:** `/patient`, `/doctor`, `/nurse`, `/admin` (gated in both `src/middleware.ts` and `src/app/(protected)/layout.tsx` + individual Server Component pages)
-- **Protected API routes:** `POST /api/ai-call`, `POST /api/assistant` (return `401` when unauthenticated)
+- **Portal routes:** `/patient`, `/doctor`, `/nurse`, `/admin` (directly openable in default demo mode; strictly gated via `app_metadata.role` when `NEXT_PUBLIC_STRICT_AUTH=true`)
+- **API routes:** `POST /api/ai-call`, `POST /api/assistant` (return `401` when unauthenticated and `NEXT_PUBLIC_STRICT_AUTH=true`)
 
-### Enable Auth Profiles & Role-Based RLS
+### Enable Strict Production Auth & Role-Based RLS
+Set `NEXT_PUBLIC_STRICT_AUTH=true` in `.env.local` (or Vercel Environment Variables), then:
 1. Open your Supabase Dashboard → **SQL Editor** and run [supabase/auth_migration.sql](supabase/auth_migration.sql).
 2. In **Authentication → URL Configuration**, add `http://localhost:3000/auth/callback` and `http://localhost:3000/auth/confirm` to **Redirect URLs**.
 3. Sign up at `/signup` — new accounts automatically receive the **`patient`** role via the `handle_new_user()` trigger (never editable from the client).

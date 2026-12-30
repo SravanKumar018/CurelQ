@@ -179,7 +179,7 @@ export function LoginScreen() {
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Quick Demo Access (1-Click Portal Switch)
             </p>
-            <span className="text-xs text-slate-400">Firebase Auth ready</span>
+            <span className="text-xs text-slate-400">Supabase Auth ready</span>
           </div>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {ROLE_CARDS.map((card) => {

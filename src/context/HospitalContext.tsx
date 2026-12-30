@@ -26,6 +26,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
 import {
   buildInitials,
   getRoleFromClaims,
+  isStrictAuthEnabled,
   ROLE_HOME_PATHS,
 } from '@/lib/supabase/auth-helpers';
 import {
@@ -442,7 +443,8 @@ export function HospitalProvider({ children }: { children: React.ReactNode }) {
     [dismissToast]
   );
 
-  const canSwitchRoles = !isSupabaseConfigured || authUserRole === 'admin';
+  const canSwitchRoles =
+    !isStrictAuthEnabled() || !isSupabaseConfigured || authUserRole === 'admin';
 
   const currentUser: UserProfile = authProfile
     ? {
@@ -466,13 +468,14 @@ export function HospitalProvider({ children }: { children: React.ReactNode }) {
       setCurrentRole(role);
       setActiveTab(DEFAULT_TAB_BY_ROLE[role]);
       setIsAuthenticated(true);
+      router.push(ROLE_HOME_PATHS[role]);
       pushToast({
-        title: `Signed in as ${DEMO_USERS[role].name}`,
-        description: `${role.charAt(0).toUpperCase() + role.slice(1)} Portal loaded`,
+        title: `Opened ${role.charAt(0).toUpperCase() + role.slice(1)} Portal`,
+        description: `Viewing as ${DEMO_USERS[role].name}`,
         variant: 'success',
       });
     },
-    [pushToast]
+    [pushToast, router]
   );
 
   const switchRole = useCallback(
@@ -501,7 +504,7 @@ export function HospitalProvider({ children }: { children: React.ReactNode }) {
 
   const logout = useCallback(async () => {
     const supabase = getSupabaseClient();
-    if (supabase) {
+    if (supabase && isStrictAuthEnabled()) {
       await supabase.auth.signOut();
       setIsAuthenticated(false);
       setAuthProfile(null);
@@ -509,7 +512,12 @@ export function HospitalProvider({ children }: { children: React.ReactNode }) {
       router.refresh();
       return;
     }
+    if (supabase) {
+      await supabase.auth.signOut().catch(() => {});
+    }
     setIsAuthenticated(false);
+    setAuthProfile(null);
+    router.push('/');
   }, [router]);
 
   const addAuditLog = useCallback((input: Omit<AuditLog, 'id' | 'timestamp'>) => {

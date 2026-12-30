@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getSupabasePublicEnv } from './client';
-import { getRoleFromClaims, ROLE_HOME_PATHS } from './auth-helpers';
+import { getRoleFromClaims, isStrictAuthEnabled, ROLE_HOME_PATHS } from './auth-helpers';
 import type { UserRole } from '@/types';
 
 const PUBLIC_PATHS = [
@@ -62,6 +62,12 @@ export async function updateSession(request: NextRequest) {
   const claims = data?.claims as Record<string, unknown> | undefined;
   const isAuthenticated = Boolean(claims?.sub);
   const role = getRoleFromClaims(claims);
+
+  // In demo/hackathon mode (default), refresh session cookies if present but allow
+  // direct access to all 4 portals (/patient, /doctor, /nurse, /admin) without RBAC blocks.
+  if (!isStrictAuthEnabled()) {
+    return supabaseResponse;
+  }
 
   const { pathname, search } = request.nextUrl;
 
