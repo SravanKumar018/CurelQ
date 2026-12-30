@@ -1,0 +1,17 @@
+import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+import { getRoleFromClaims } from '@/lib/supabase/auth-helpers';
+import { PortalRouteView } from '@/components/shared/PortalRouteView';
+
+export default async function AdminPortalPage() {
+  const supabase = await createClient();
+  if (supabase) {
+    const { data } = await supabase.auth.getClaims();
+    const role = getRoleFromClaims(data?.claims as Record<string, unknown> | undefined);
+    if (role !== 'admin') {
+      redirect(`/unauthorized?required=admin&current=${role}`);
+    }
+  }
+
+  return <PortalRouteView portalRole="admin" />;
+}
