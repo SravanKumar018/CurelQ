@@ -17,7 +17,14 @@ export type VoiceLanguage =
   | 'ta-IN'
   | 'ml-IN'
   | 'te-en'
-  | 'hi-en';
+  | 'hi-en'
+  | 'kn-IN'
+  | 'bn-IN'
+  | 'mr-IN'
+  | 'gu-IN'
+  | 'pa-IN'
+  | 'or-IN'
+  | 'ur-IN';
 
 export type CallStatus = 'Completed' | 'Failed' | 'No Answer' | 'In Progress' | 'Queued';
 

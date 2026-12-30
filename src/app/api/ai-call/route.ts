@@ -158,6 +158,21 @@ export async function GET() {
     sarvamConfigured,
     twilioConfigured,
     mode: sarvamConfigured && twilioConfigured ? 'Live Cloud' : 'Local Demo Fallback',
-    supportedLanguages: ['en-IN', 'te-IN', 'hi-IN', 'ta-IN', 'ml-IN', 'te-en', 'hi-en'],
+    supportedLanguages: [
+      'en-IN',
+      'te-IN',
+      'hi-IN',
+      'ta-IN',
+      'ml-IN',
+      'te-en',
+      'hi-en',
+      'kn-IN',
+      'bn-IN',
+      'mr-IN',
+      'gu-IN',
+      'pa-IN',
+      'or-IN',
+      'ur-IN',
+    ],
   });
 }

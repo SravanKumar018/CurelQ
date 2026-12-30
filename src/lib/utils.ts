@@ -59,6 +59,13 @@ export const LANGUAGE_LABELS: Record<VoiceLanguage, { name: string; native: stri
   'ml-IN': { name: 'Malayalam', native: 'മലയാളം', short: 'ML' },
   'te-en': { name: 'Telugu-English (Mixed)', native: 'Tenglish', short: 'TE-EN' },
   'hi-en': { name: 'Hindi-English (Mixed)', native: 'Hinglish', short: 'HI-EN' },
+  'kn-IN': { name: 'Kannada', native: 'ಕನ್ನಡ', short: 'KN' },
+  'bn-IN': { name: 'Bengali', native: 'বাংলা', short: 'BN' },
+  'mr-IN': { name: 'Marathi', native: 'मराठी', short: 'MR' },
+  'gu-IN': { name: 'Gujarati', native: 'ગુજરાતી', short: 'GU' },
+  'pa-IN': { name: 'Punjabi', native: 'ਪੰਜਾਬੀ', short: 'PA' },
+  'or-IN': { name: 'Odia', native: 'ଓଡ଼ିଆ', short: 'OR' },
+  'ur-IN': { name: 'Urdu', native: 'اردو', short: 'UR' },
 };
 
 export function downloadCSV(filename: string, rows: Record<string, unknown>[]) {
