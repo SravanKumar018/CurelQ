@@ -12,7 +12,6 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useHospital } from '@/context/HospitalContext';
-import type { UserRole } from '@/types';
 import { cn } from '@/lib/utils';
 
 export interface NavItem {
@@ -21,13 +20,6 @@ export interface NavItem {
   icon: LucideIcon;
   badge?: string | number;
 }
-
-const ROLE_SWITCHER_OPTIONS: { role: UserRole; label: string; short: string }[] = [
-  { role: 'patient', label: 'Patient', short: 'Pat' },
-  { role: 'doctor', label: 'Doctor', short: 'Doc' },
-  { role: 'nurse', label: 'Nurse', short: 'Nur' },
-  { role: 'admin', label: 'Admin', short: 'Adm' },
-];
 
 export function AppShell({
   navItems,
@@ -39,13 +31,9 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const {
-    currentRole,
     currentUser,
-    canSwitchRoles,
-    authUserRole,
     activeTab,
     setActiveTab,
-    switchRole,
     logout,
     integrations,
     setSettingsOpen,
@@ -207,35 +195,6 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Role Switcher (admins & local demo mode) or Locked Role Pill */}
-            {canSwitchRoles ? (
-              <div
-                className="flex items-center rounded-xl border border-slate-200 bg-slate-100/80 p-1"
-                title="Switch Portal View"
-              >
-                {ROLE_SWITCHER_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.role}
-                    type="button"
-                    onClick={() => switchRole(opt.role)}
-                    className={cn(
-                      'rounded-lg px-2.5 py-1 text-xs font-medium transition',
-                      currentRole === opt.role
-                        ? 'bg-white text-teal-700 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
-                    )}
-                  >
-                    <span className="hidden md:inline">{opt.label}</span>
-                    <span className="md:hidden">{opt.short}</span>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <span className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold capitalize text-teal-700">
-                {authUserRole} Account
-              </span>
-            )}
-
             {/* Reset Demo Data */}
             <button
               type="button"
